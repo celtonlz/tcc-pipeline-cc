@@ -1,0 +1,16 @@
+# Python 3.13. Instale primeiro o PyTorch para CPU:
+#   pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
+TotalSegmentator==2.18.0
+nibabel==5.5.0
+numpy==2.5.4
+scipy==1.18.1
+scikit-image==0.26.0
+matplotlib==3.11.2
+psutil==7.2.2
+trimesh==5.2.1
+vtk==9.7.2
+gradio==6.32.0
+# leitura e conversao dos DICOM da LIDC-IDRI (src/converter_lidc.py):
+SimpleITK==2.5.7
+# so para baixar a LIDC-IDRI do NCI Imaging Data Commons:
+idc-index==0.13.5
