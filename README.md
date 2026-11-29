@@ -82,8 +82,8 @@ e abra http://127.0.0.1:7860 no navegador.
   parâmetros do estudo: TotalSegmentator em CPU, refinamento, calcificação,
   medidas e malhas. A segmentação leva alguns minutos. Os resultados vão para
   `resultados_lidc/interface/<nome>/`.
-- A interface roda só neste computador: servidor em 127.0.0.1, sem link
-  público e sem estatísticas de uso do Gradio.
+- A interface roda localmente, no computador de quem a executa: servidor em
+  127.0.0.1, sem link público e sem envio de estatísticas de uso do Gradio.
 
 ## Scripts (`src/`)
 
