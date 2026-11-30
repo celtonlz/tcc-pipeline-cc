@@ -62,6 +62,45 @@ Antes de segmentar, desative as estatísticas de uso do TotalSegmentator: em
 
 As saídas vão para `resultados_lidc/`.
 
+## Rodar com outros exames
+
+Os scripts geram as mesmas tabelas e figuras com qualquer série de TC de
+tórax em DICOM (de preferência com cortes de até 1 mm e sem contraste). Antes
+de começar:
+
+1. **Pasta dos DICOM:** coloque cada série em `D:/tcc_lidc/dicom/<código>/`
+   (por exemplo, `D:/tcc_lidc/dicom/LIDC-IDRI-0123/`) ou troque o caminho na
+   linha `DICOM = Path(...)` de `src/converter_lidc.py`. O exame recebe o nome
+   `lidc` + o número do código (`lidc0123`).
+2. **Lista de exames:** em `src/comum.py`, troque os nomes da lista
+   `EXAMES_LIDC` pelos dos seus exames. Os scripts usam essa lista quando
+   rodam sem argumentos. Também é possível passar os nomes no comando (por
+   exemplo, `python src/refinamento.py lidc0123`); nesse caso,
+   `refinamento.py` e `reconstrucao_3d.py` gravam as tabelas com o sufixo
+   `_parcial`, e `ruido.py` usa sempre a lista.
+3. **Validação manual:** em `src/comum.py`, ponha em `EXAMES_VALIDACAO` os
+   exames que serão anotados. Rode `python src/preparar_validacao.py`, anote
+   no 3D Slicer os cortes indicados em `validacao_lidc/cortes.csv`, salve cada
+   anotação como `validacao_lidc/<exame>/anotacao.nii.gz` e rode
+   `python src/validacao_dice.py`.
+
+Depois, siga os passos de "Como reproduzir". As tabelas ficam em
+`resultados_lidc/`:
+
+| Tabela | Script |
+|---|---|
+| `conversao/conversao.csv` | `converter_lidc.py` |
+| `segmentacao/segmentacao.csv` | `segmentar_lote.py` |
+| `medidas.csv` | `refinamento.py` e `borda_inferior.py` |
+| `refinamento/sensibilidade_dilatacao.csv` | `refinamento.py` |
+| `qualidade_exames.csv` | `ruido.py` |
+| `reconstrucao_3d.csv` | `reconstrucao_3d.py` |
+| `validacao/formas_sinteticas.csv` | `formas_sinteticas.py` (não usa exames) |
+| `validacao/dice.csv` | `validacao_dice.py` (precisa das anotações) |
+
+Na primeira execução, o TotalSegmentator baixa os modelos da internet. Em
+CPU, a segmentação leva alguns minutos por exame (testado com 16 GB de RAM).
+
 ## Interface web
 
 ```
