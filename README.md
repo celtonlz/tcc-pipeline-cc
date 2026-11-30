@@ -17,13 +17,32 @@ obrigatória:
 - Dados: The Cancer Imaging Archive, DOI 10.7937/K9/TCIA.2015.LO9QL9SX.
 
 As séries foram baixadas do NCI Imaging Data Commons (`idc-index`) para
-`D:/tcc_lidc/dicom/<PatientID>/` e convertidas por `src/converter_lidc.py`. A
+`D:/tcc_lidc/dicom/<código>/` e convertidas por `src/converter_lidc.py`. A
 conversão reorienta a imagem, reamostra para 0,8 mm isotrópico e limita os HU
 a [−1000, 1000]. Os 11 exames do estudo estão listados em `src/comum.py`
 (`EXAMES_LIDC`).
 
-O repositório tem só o código. Exames, máscaras, malhas, resultados e as
-anotações manuais da validação ficam fora (ver `.gitignore`).
+O repositório tem o código e a tabela `series_lidc.csv`. Exames, máscaras,
+malhas, resultados e as anotações manuais da validação ficam fora (ver
+`.gitignore`).
+
+### Séries usadas
+
+`series_lidc.csv` identifica a série exata de cada um dos 11 exames, já que
+alguns códigos da coleção LIDC-IDRI têm mais de uma série: nome do exame no
+projeto, código da coleção, `SeriesInstanceUID`, fabricante, kernel e
+espessura do corte (mm).
+
+Para baixar as mesmas séries (cerca de 2,3 GB), com o `.venv` ativo e na pasta
+do projeto:
+
+```
+python -c "import csv; from idc_index import IDCClient; c = IDCClient(); [c.download_from_selection(downloadDir='D:/tcc_lidc/dicom/' + l['codigo_lidc'], seriesInstanceUID=[l['series_instance_uid']], dirTemplate='') for l in csv.DictReader(open('series_lidc.csv'))]"
+```
+
+Cada série vai para `D:/tcc_lidc/dicom/<código>/`, a pasta que o
+`src/converter_lidc.py` lê. Para usar outra pasta, troque `downloadDir` no
+comando e a linha `DICOM = Path(...)` do script.
 
 ## Instalação (Windows, só CPU)
 
